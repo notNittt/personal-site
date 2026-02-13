@@ -66,7 +66,7 @@ startBtn?.addEventListener("click", async () => {
   if (!music) return;
 
   try {
-    music.volume = 0.02;
+    music.volume = 0.1;
     music.muted = false;
     await music.play(); 
     started = true;
@@ -107,4 +107,5 @@ function updateNextPageLink() {
 window.addEventListener("scroll", updateNextPageLink, { passive: true });
 window.addEventListener("resize", updateNextPageLink);
 updateNextPageLink();
+
 
