@@ -1,0 +1,698 @@
+/* Base */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, Arial, sans-serif;
+  background: #ea919f;
+}
+
+.stage{
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-image: url("assets/bg.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  overflow: hidden;
+}
+
+.note{
+  position: absolute;
+  width: min(260px, 34vw);
+  aspect-ratio: 4 / 3;        
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+
+  border-radius: 12px;
+  background: rgba(255, 245, 240, 0.92);
+  border: 2px solid rgba(80, 60, 60, 0.25);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.10);
+
+  transform: translateY(0);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.note:hover{
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.14);
+}
+.note:active{
+  transform: translateY(1px);
+}
+
+/* Positioning to match your screenshot */
+.note-left  { left: 25%; top: 46%; }
+.note-right { right: 25%; top: 46%; }
+
+/* Text style — close to your vibe */
+.note-text{
+  font-size: clamp(25px, 5vw, 44px);
+  font-weight: 800;
+  color: #d85a57;
+  letter-spacing: 0.5px;
+  text-transform: lowercase;
+
+  /* cute handwritten-ish fallback */
+  font-family: "Comic Sans MS", "Segoe Script", "Bradley Hand", cursive, system-ui;
+}
+
+/* Maybe button */
+.maybe{
+  position: absolute;
+  left: 50%;
+  top: 74%;
+  transform: translateX(-50%);
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+
+  text-decoration: none;
+  color: #d85a57;
+  font-family: "Comic Sans MS", "Segoe Script", "Bradley Hand", cursive, system-ui;
+}
+
+.maybe-icon{
+  font-size: clamp(22px, 4vw, 32px);
+  filter: drop-shadow(0 6px 10px rgba(0,0,0,0.10));
+}
+
+.maybe-text{
+  font-size: clamp(18px, 3.2vw, 26px);
+  opacity: 0.95;
+}
+
+.maybe:hover { transform: translateX(-50%) translateY(-2px); }
+.maybe:active { transform: translateX(-50%) translateY(1px); }
+
+/* Sparkles layer */
+.sparkles{
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+/* YES page layout */
+.yes-stage{
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(circle at top, #ffe7f3, #e8f0ff);
+  overflow: hidden;
+}
+
+/* Pakkai hora kanchi */
+.yes-title{
+  margin: 0;
+  font-size: clamp(50px, 7vw, 70px);
+  font-weight: 500;
+  color: #a82624;
+  font-family: "Comic Sans MS","Segoe Script","Bradley Hand",cursive,system-ui;
+  text-align: center;
+}
+
+/* something to look back too*/
+.yes-sub{
+  margin: 6px 0 18px;
+  font-weight: 700;
+  color: rgba(216,90,87,0.85);
+  text-align: center;
+  font-family: "Comic Sans MS","Segoe Script","Bradley Hand",cursive,system-ui;
+}
+
+.book-wrap{
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+}
+
+
+.cover-label{
+  font-size: clamp(30px, 5.2vw, 44px);
+  color: #d85a57;
+  font-family: "Comic Sans MS","Segoe Script","Bradley Hand",cursive,system-ui;
+}
+.cover-hint{
+  margin-top: 6px;
+  opacity: 0.7;
+  color: #d85a57;
+  font-family: "Comic Sans MS","Segoe Script","Bradley Hand",cursive,system-ui;
+}
+
+.cover-back{
+  background: rgba(255,255,255,0.75);
+  border: 2px solid rgba(0,0,0,0.06);
+  transform: translateZ(-6px);
+}
+
+/* pages area */
+.pages{
+  position: absolute;
+  inset: 18px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.75);
+  border: 2px solid rgba(0,0,0,0.06);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  transform: translateZ(-2px);
+}
+
+.page{
+  position: relative;
+  overflow: hidden;
+}
+
+.page.left{
+  border-right: 2px solid rgba(229, 86, 86, 0.06);
+}
+
+.page img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pages{
+  z-index: 1;
+  pointer-events: none;
+
+  transition: opacity 350ms ease 200ms;
+  opacity: 0.25;
+}
+
+.book.open .pages{
+  opacity: 1;
+}
+
+
+/* controls */
+.controls{
+  display: flex;
+  gap: 10px;
+}
+
+.ctl{
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(0,0,0,0.1);
+  background: rgba(255,255,255,0.9);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.backlink{
+  text-decoration: none;
+  color: #d85a57;
+  font-family: "Comic Sans MS","Segoe Script","Bradley Hand",cursive,system-ui;
+  opacity: 0.9;
+}
+
+.yes-scroll{
+  min-height: 300vh;
+  background-image: url("assets/bg.png");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+
+/* Each section is a full screen */
+.panel{
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.panel + .panel{
+  margin-top: -40px; 
+}
+
+
+/* Layout similar to your mockup */
+.layout2{
+  width: min(1100px, 96vw);
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(18px, 4vw, 48px);
+  align-items: center;
+}
+
+/* Left text area */
+.text-side{
+  padding-left: clamp(4px, 2vw, 18px);
+}
+
+.small-text{
+  margin-top: 10px;
+  color: rgba(220, 84, 84, 0.45);
+  font-size: clamp(25px, 2vw, 18px);
+}
+
+/* Right photo area */
+.photo-side{
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+/* Polaroid */
+.polaroid{
+  width: min(360px, 70vw);
+  background: rgba(255,255,255,0.95);
+  padding: 12px 12px 22px;
+  border-radius: 6px;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.18);
+  transform: rotate(1.5deg);
+}
+
+.polaroid img{
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 4px;
+}
+
+/* Speech bubble */
+.bubble{
+  position: absolute;
+  top: -70px;
+  right: 10px;
+  width: min(240px, 60vw);
+  padding: 14px 16px;
+  background: rgba(255,255,255,0.9);
+  border: 2px solid rgba(0,0,0,0.15);
+  border-radius: 18px;
+  box-shadow: 0 10px 18px rgba(0,0,0,0.12);
+}
+
+.bubble::after{
+  content:"";
+  position: absolute;
+  bottom: -18px;
+  left: 26px;
+  width: 0;
+  height: 0;
+  border: 10px solid transparent;
+  border-top-color: rgba(255,255,255,0.9);
+  filter: drop-shadow(0 4px 2px rgba(0,0,0,0.10));
+}
+
+.bubble-text{
+  font-family: "Comic Sans MS","Segoe Script","Bradley Hand",cursive,system-ui;
+  color: rgba(0,0,0,0.6);
+  font-size: 18px;
+}
+
+/* Mobile: stack vertically */
+@media (max-width: 820px){
+  .layout2{
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .bubble{
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+/* Slideshow layout */
+.slideshow{
+  width: min(980px, 96vw);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 14px;
+  align-items: center;
+}
+
+.slide-btn{
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(0,0,0,0.10);
+  background: rgba(255,255,255,0.9);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+  cursor: pointer;
+  font-weight: 900;
+  font-size: 18px;
+}
+
+.slide-frame{
+  position: relative;
+  background: rgba(255,255,255,0.75);
+  border: 2px solid rgba(0,0,0,0.06);
+  border-radius: 18px;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.16);
+  overflow: hidden;
+  height: min(460px, 60vw);
+}
+
+.slide-frame img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.slide-count{
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.75);
+  border: 1px solid rgba(0,0,0,0.08);
+  font-weight: 700;
+  color: rgba(0,0,0,0.55);
+}
+
+/* Mobile: stack arrows under image */
+@media (max-width: 720px){
+  .slideshow{
+    grid-template-columns: 1fr;
+  }
+  .slide-btn{
+    width: 100%;
+  }
+}
+
+/* Section 3 layout (big text left, tall polaroid right, blob bottom-right) */
+.layout3{
+  width: min(1100px, 96vw);
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(18px, 4vw, 48px);
+  align-items: center;
+}
+
+/* Taller photo to match your mockup */
+.polaroid.tall{
+  width: min(360px, 70vw);
+  padding: 12px 12px 28px;
+}
+
+.polaroid.tall img{
+  height: min(460px, 72vw);
+  object-fit: cover;
+}
+
+/* Paint blob (no image needed, simple CSS blob) */
+.paint-blob{
+  position: absolute;
+  right: -18px;
+  bottom: -22px;
+  width: 140px;
+  height: 110px;
+  background: rgba(231, 149, 160, 0.55);
+  filter: blur(0.2px);
+  border-radius: 58% 42% 55% 45% / 55% 48% 52% 45%;
+  box-shadow: 0 16px 30px rgba(0,0,0,0.10);
+  transform: rotate(-8deg);
+}
+
+/* Mobile stack */
+@media (max-width: 820px){
+  .layout3{
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .paint-blob{
+    right: 50%;
+    transform: translateX(50%) rotate(-8deg);
+  }
+}
+
+.music-btn{
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 9999;
+
+  border: none;
+  border-radius: 999px;
+  width: 48px;
+  height: 48px;
+
+  font-size: 20px;
+  background: rgba(255,255,255,0.85);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+  cursor: pointer;
+}
+
+.start-music-btn{
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+
+  padding: 20px 28px;
+  border-radius: 999px;
+  border: 2px solid rgba(0,0,0,0.12);
+
+  background: rgba(255,255,255,0.95);
+  box-shadow: 
+    0 20px 40px rgba(0,0,0,0.18),
+    inset 0 1px 0 rgba(255,255,255,0.8);
+
+  font-size: clamp(18px, 3vw, 26px);
+  font-weight: 900;
+  font-family: inherit;
+
+  cursor: pointer;
+
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
+/* cute attention pulse */
+@keyframes pulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+}
+
+.music-overlay{
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 210, 220, 0.25);
+  backdrop-filter: blur(1px);
+  z-index: 9998;
+}
+
+/* Center start button */
+.start-music-btn{
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+
+  padding: 16px 22px;
+  font-size: 22px;
+  font-weight: 800;
+
+  border-radius: 999px;
+  border: 1px solid rgba(0,0,0,0.12);
+  background: rgba(255,255,255,0.92);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.14);
+
+  cursor: pointer;
+}
+
+.start-music-btn:active{
+  transform: translate(-50%, -50%) scale(0.98);
+}
+
+/* Top-right mute toggle */
+.music-btn{
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 9999;
+
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+
+  font-size: 18px;
+  border: none;
+  background: rgba(255,255,255,0.9);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+
+  cursor: pointer;
+}
+
+.main-question{
+  font-size: clamp(25px, 6vw, 65px);
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 24px;
+
+  color: #b93c3a; /* soft romantic red */
+  font-family: inherit;
+}
+
+.para{
+  max-width: 600px;      /* keeps lines readable */
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 2;      /* THIS controls line spacing */
+  margin-top: 30px;
+  margin-bottom: 30px;
+  color: rgba(175, 2, 2, 0.859);
+}
+.para{
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.big-text,
+.yes-title,
+.main-question{
+  font-family: "Comic Sans MS", "Segoe Script", "Bradley Hand", cursive, system-ui;
+}
+
+.start-music-btn{
+  pointer-events: auto;
+  z-index: 99999; /* higher than everything */
+}
+
+.music-btn{
+  z-index: 99999;
+}
+
+.next-page-btn{
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 99999;
+
+  padding: 12px 16px;
+  border-radius: 999px;
+  text-decoration: none;
+
+  background: rgba(255,255,255,0.92);
+  border: 1px solid rgba(0,0,0,0.12);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.14);
+
+  font-weight: 800;
+  color: #d85a57;
+  font-family: "Comic Sans MS","Segoe Script","Bradley Hand",cursive,system-ui;
+
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.next-page-btn.show{
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* ------------------ NAI PAGE MODE ------------------ */
+
+.nai-mode{
+  background: #111; /* fallback, usually hidden */
+}
+
+.nai-mode .stage{
+  background: linear-gradient(to bottom, #7c7676, #e29c9c) !important;
+  background-image: none !important;
+}
+
+
+.nai-mode .heartbreak-bg{
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.nai-mode .heartbreak-bg{
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.nai-mode .heartbreak-bg span{
+  position: absolute;
+  animation: heartbreakFloat 14s linear infinite;
+}
+
+@keyframes heartbreakFloat{
+  0%{
+    top: -10%;
+    transform: rotate(0deg);
+  }
+  100%{
+    top: 110%;
+    transform: rotate(360deg);
+  }
+}
+
+.nai-mode .stage{
+  position: relative;
+  z-index: 1;
+}
+
+/* ------------------ PHOTO COLLAGE PAGE ------------------ */
+.collage-mode{
+  margin: 0;
+  background: #0b0b0c; /* thin gaps look nice on dark */
+  overflow-x: hidden;
+}
+
+.collage{
+  min-height: 100vh;
+  display: grid;
+  gap: 10px;
+  padding: 10px;
+
+  grid-auto-flow: dense;
+  grid-auto-rows: 10px;
+  grid-template-columns: repeat(12, 1fr);
+}
+
+.collage img{
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+
+  border-radius: 6px;
+  box-shadow: 0 10px 26px rgba(0,0,0,0.25);
+}
+
+.collage img{
+  grid-column: span 3;
+  grid-row: span 20;
+}
+
+.collage img:nth-child(3n){
+  grid-column: span 4;
+  grid-row: span 24;
+}
+
+.collage img:nth-child(5n){
+  grid-column: span 5;
+  grid-row: span 18;
+}
+
+.collage img.no-crop{
+  object-fit: contain;
+  background: #111; /* fills empty space nicely */
+}
+
+
